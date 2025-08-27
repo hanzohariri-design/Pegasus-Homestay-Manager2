@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Staff Dashboard</title>
+</head>
+<body>
+    <h1>Staff Dashboard - {{ staff }}</h1>
+    <table border="1" cellpadding="5">
+        <tr>
+            <th>Job ID</th>
+            <th>Guest</th>
+            <th>Request</th>
+            <th>Status</th>
+            <th>Assigned Staff</th>
+            <th>Actions</th>
+        </tr>
+        {% for job in jobs %}
+        <tr>
+            <td>{{ job.id }}</td>
+            <td>{{ job.guest }}</td>
+            <td>{{ job.request }}</td>
+            <td>{{ job.status }}</td>
+            <td>{{ job.assigned_staff or "Unassigned" }}</td>
+            <td>
+                <form method="POST">
+                    <input type="hidden" name="job_id" value="{{ job.id }}">
+                    {% if job.assigned_staff is none %}
+                        <button type="submit" name="action" value="assign">Assign to Me</button>
+                    {% elif job.status == 'pending' %}
+                        <button type="submit" name="action" value="start">Start</button>
+                    {% elif job.status == 'in_progress' %}
+                        <button type="submit" name="action" value="complete">Complete</button>
+                    {% endif %}
+                </form>
+            </td>
+        </tr>
+        {% endfor %}
+    </table>
+    <br>
+    <a href="/">Back to Home</a>
+</body>
+</html>

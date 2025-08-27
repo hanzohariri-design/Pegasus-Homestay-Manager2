@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="container">
+    <h2>Welcome to Pegasus App</h2>
+    <p>Quick navigation:</p>
+    <div style="display:flex;justify-content:center;gap:15px;flex-wrap:wrap;">
+        <a href="{{ url_for('staff_dashboard') }}" class="btn">Staff Dashboard</a>
+        <a href="{{ url_for('manager_dashboard') }}" class="btn">Manager Dashboard</a>
+    </div>
+</div>
+{% endblock %}

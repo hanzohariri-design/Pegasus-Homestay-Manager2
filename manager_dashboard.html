@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Manager Dashboard</title>
+</head>
+<body>
+    <h1>Manager Dashboard</h1>
+    <p>Total Jobs: {{ total }}</p>
+    <p>Completed Jobs: {{ completed }}</p>
+    <p>Pending Jobs: {{ pending }}</p>
+    <h2>All Jobs</h2>
+    <table border="1" cellpadding="5">
+        <tr>
+            <th>Job ID</th>
+            <th>Guest</th>
+            <th>Request</th>
+            <th>Status</th>
+            <th>Assigned Staff</th>
+        </tr>
+        {% for job in jobs %}
+        <tr>
+            <td>{{ job.id }}</td>
+            <td>{{ job.guest }}</td>
+            <td>{{ job.request }}</td>
+            <td>{{ job.status }}</td>
+            <td>{{ job.assigned_staff or "Unassigned" }}</td>
+        </tr>
+        {% endfor %}
+    </table>
+    <br>
+    <a href="/">Back to Home</a>
+</body>
+</html>

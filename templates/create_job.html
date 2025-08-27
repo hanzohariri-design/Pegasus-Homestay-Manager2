@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="container">
+    <h2>Create New Job</h2>
+    <form method="POST" style="display:flex;flex-direction:column;gap:15px;max-width:400px;margin:auto;">
+        <input type="text" name="title" placeholder="Job Title" required class="status-select">
+		<input type="text" name="title" placeholder="Room/Location" required class="status-select">
+		<input type="text" name="title" placeholder="Remarks" required class="status-select">
+        <button type="submit" class="update-btn">Create</button>
+    </form>
+    <a href="{{ url_for('manager_dashboard') }}" class="back-button">Back</a>
+</div>
+{% endblock %}

@@ -1,0 +1,41 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="table-container">
+    <table>
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Job Title</th>
+                <th>Status</th>
+                <th>Assigned To</th>
+                <th>Timestamp</th>
+                <th>Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for job in jobs %}
+            <tr>
+                <td>{{ job.id }}</td>
+                <td>{{ job.title }}</td>
+                <td>{{ job.status }}</td>
+                <td>{{ job.assigned_to }}</td>
+                <td>{{ job.timestamp.strftime('%Y-%m-%d %H:%M') }}</td>
+                <td>
+                    {% if job.status == "Pending" %}
+                        <form action="{{ url_for('start_job', job_id=job.id) }}" method="POST">
+                            <button type="submit" class="update-btn">Start</button>
+                        </form>
+                    {% elif job.status == "In Progress" %}
+                        <form action="{{ url_for('complete_job', job_id=job.id) }}" method="POST">
+                            <button type="submit" class="update-btn">Complete</button>
+                        </form>
+                    {% endif %}
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+<a href="{{ url_for('home') }}" class="back-button">Back</a>
+{% endblock %}

@@ -1,0 +1,96 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="table-container">
+    <h2>Reports</h2>
+	
+	<div style="margin-bottom: 10px;">
+        <a href="{{ url_for('reports') }}?export=csv" class="export-button">Export CSV</a>
+    </div>
+
+    {% if reports %}
+    <table>
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Request Detail</th>
+                <th>Status</th>
+                <th>Assigned Staff</th>
+                <th>Created At</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for report in reports %}
+            <tr>
+                <td>{{ report.id }}</td>
+                <td>{{ report.request_detail }}</td>
+                <td>{{ report.status }}</td>
+                <td>{{ report.assigned_staff }}</td>
+                <td>
+                    {% if report.created_at %}
+                        {{ report.created_at.strftime('%Y-%m-%d %H:%M') }}
+                    {% else %}
+                        N/A
+                    {% endif %}
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+    {% else %}
+        <p>No reports available.</p>
+    {% endif %}
+
+    <a href="{{ url_for('manager_dashboard') }}" class="back-button">Back to Dashboard</a>
+</div>
+
+<style>
+.table-container {
+    max-width: 900px;
+    margin: 20px auto;
+    padding: 20px;
+    background: #f9f9f9;
+    border-radius: 8px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+}
+
+.table-container h2 {
+    margin-bottom: 20px;
+    text-align: center;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+table th, table td {
+    padding: 12px 15px;
+    text-align: left;
+    border-bottom: 1px solid #ddd;
+}
+
+table th {
+    background-color: #007BFF;
+    color: white;
+}
+
+table tr:hover {
+    background-color: #f1f1f1;
+}
+
+.back-button {
+    display: inline-block;
+    margin-top: 15px;
+    padding: 10px 15px;
+    background-color: #007BFF;
+    color: white;
+    text-decoration: none;
+    border-radius: 5px;
+}
+
+.back-button:hover {
+    background-color: #0056b3;
+}
+</style>
+{% endblock %}

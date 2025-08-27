@@ -1,0 +1,81 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="search-bar">
+    <input type="text" id="searchInput" placeholder="Search jobs by request detail, status, or assigned staff..." onkeyup="filterTable()">
+</div>
+
+<div class="table-container">
+    <table>
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Request Detail</th>
+                <th>Status</th>
+                <th>Assigned To</th>
+                <th>Guest Name</th>
+                <th>Room Number</th>
+                <th>Created At</th>
+                <th>Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for job in jobs %}
+            <tr>
+                <td>{{ job.id }}</td>
+                <td>{{ job.request_detail }}</td>
+                <td>{{ job.status }}</td>
+                <td>{{ job.assigned_staff or 'Unassigned' }}</td>
+                <td>{{ job.guest_name }}</td>
+                <td>{{ job.room_number }}</td>
+                <td>{{ job.created_at.strftime('%Y-%m-%d %H:%M') }}</td>
+                <td>
+                    <!-- Update status -->
+                    <form action="{{ url_for('update_status', job_id=job.id) }}" method="POST">
+                        <select name="status">
+                            <option value="Pending" {% if job.status == "Pending" %}selected{% endif %}>Pending</option>
+                            <option value="In Progress" {% if job.status == "In Progress" %}selected{% endif %}>In Progress</option>
+                            <option value="Completed" {% if job.status == "Completed" %}selected{% endif %}>Completed</option>
+                        </select>
+                        <button type="submit">Update</button>
+                    </form>
+
+                    <!-- Reassign staff -->
+                    <form action="{{ url_for('reassign_job', job_id=job.id) }}" method="POST" style="display:inline;">
+                        <select name="assigned_to" class="assigned-select">
+                            {% for member in staff %}
+                                <option value="{{ member }}" {% if job.assigned_to == member %}selected{% endif %}>{{ member }}</option>
+                            {% endfor %}
+                            <option value="" {% if not job.assigned_staff %}selected{% endif %}>Unassigned</option>
+                        </select>
+                        <button type="submit" class="update-btn">Reassign</button>
+                    </form>
+
+                    <!-- Cancel job -->
+                    <form action="{{ url_for('cancel_job', job_id=job.id) }}" method="POST" style="display:inline;">
+                        <button type="submit" class="cancel-btn">Cancel</button>
+                    </form>
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+
+<a href="{{ url_for('home') }}" class="back-button">Back</a>
+
+<script>
+function filterTable() {
+    const input = document.getElementById('searchInput').value.toLowerCase();
+    const rows = document.querySelectorAll('tbody tr');
+    rows.forEach(row => {
+        const cells = row.querySelectorAll('td');
+        let match = false;
+        cells.forEach(cell => {
+            if(cell.textContent.toLowerCase().includes(input)) match = true;
+        });
+        row.style.display = match ? '' : 'none';
+    });
+}
+</script>
+{% endblock %}
